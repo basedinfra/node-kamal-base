@@ -40,7 +40,7 @@ check ssh           command -v ssh
 
 echo
 echo "node $(node -p process.version)"
-node -e 'const [maj,min,pat]=process.version.slice(1).split(".").map(Number); if(!(maj===24&&(min>22||(min===22&&pat>=1)))){console.error(process.version); process.exit(1)}'
+node -e 'const [maj,min,pat]=process.version.slice(1).split(".").map(Number); if(!(maj===24&&(min>24||(min===24&&pat>=0)))){console.error(process.version); process.exit(1)}'
 node -e 'const tls=require("node:tls"); const {X509Certificate}=require("node:crypto"); const hit=tls.rootCertificates.filter((pem)=>new X509Certificate(pem).subject.includes("CN=emSign ECC Root CA - G3")); if(hit.length){console.error("G3 roots "+hit.length); process.exit(1)} console.log(process.version)'
 
 hcloud_out=$(hcloud version 2>&1)
