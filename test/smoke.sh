@@ -17,7 +17,6 @@ check() {
 
 check node          node --version
 check npm           npm --version
-check kamal         kamal version
 check docker        docker --version
 check "docker buildx" docker buildx version
 check git           git --version
@@ -30,13 +29,17 @@ check hcloud        hcloud version
 check gh            gh --version
 check dotenvx       dotenvx --version
 check bash          bash --version
-check gem           gem --version
 check tar           tar --version
 check pgschema      pgschema --help
 
 # `ssh -V` prints to stderr and its exit code varies by distro/version.
 # Check that it's on PATH instead.
 check ssh           command -v ssh
+
+if command -v kamal >/dev/null 2>&1 || command -v ruby >/dev/null 2>&1 || command -v gem >/dev/null 2>&1; then
+  echo "FAIL: unexpected ruby/gem/kamal binary present in v2 image"
+  exit 1
+fi
 
 echo
 echo "node $(node -p process.version)"

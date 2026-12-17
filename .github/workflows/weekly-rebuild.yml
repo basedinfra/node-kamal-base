@@ -1,6 +1,6 @@
 name: Weekly rebuild
 
-# Refresh the :v1 moving tag. The Node digest is pinned in the Dockerfile, so this
+# Refresh the :v2 moving tag. The Node digest is pinned in the Dockerfile, so this
 # does not float to a newer Node. `no-cache: true` still reinstalls Alpine packages
 # (including ca-certificates) instead of replaying a cached apk layer.
 
@@ -37,10 +37,10 @@ jobs:
           REPO="ghcr.io/${OWNER}/node-kamal-base"
           {
             echo "tags<<EOF"
-            echo "${REPO}:v1"
-            echo "${REPO}:v1.${DATE}"
+            echo "${REPO}:v2"
+            echo "${REPO}:v2.${DATE}"
             echo "EOF"
-            echo "primary=${REPO}:v1"
+            echo "primary=${REPO}:v2"
           } >> "$GITHUB_OUTPUT"
 
       - name: Build amd64 for smoke test (no cache, force fresh packages)

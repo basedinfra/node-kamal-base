@@ -45,14 +45,6 @@ RUN apk add --no-cache \
       tzdata \
       rsync
 
-# Ruby + Kamal. Build tools are installed, used, and removed in one layer
-# to keep the image small. The trailing `apk add ruby` is defensive — ensures
-# the runtime stays present if apk's orphan cleanup ever changes.
-RUN apk add --no-cache ruby ruby-dev build-base \
- && gem install kamal -v '>= 2.10' --no-document \
- && apk del ruby-dev build-base \
- && apk add --no-cache ruby
-
 # Compiled in go-tools with Go 1.27.3. See the stage comment for why.
 COPY --from=go-tools /go/bin/hcloud /usr/local/bin/hcloud
 COPY --from=go-tools /go/bin/pgschema /usr/local/bin/pgschema
@@ -74,7 +66,7 @@ RUN npm install -g @dotenvx/dotenvx \
  && dotenvx --version
 
 LABEL org.opencontainers.image.source="https://github.com/basedinfra/node-kamal-base"
-LABEL org.opencontainers.image.description="Node 24 Alpine + Kamal + Docker CLI + common DevOps tools"
+LABEL org.opencontainers.image.description="Node 24 Alpine + Docker CLI + common DevOps tools"
 LABEL org.opencontainers.image.licenses="MIT"
 
 ENTRYPOINT ["/sbin/tini", "--"]
