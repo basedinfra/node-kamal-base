@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 for the major tag (`:v1`, `:v2`). Immutable date-stamped tags (`:v1.YYYYMMDD`)
 are produced by the weekly rebuild.
 
+## [v1.1.2] — 2026-12-17
+
+### Security
+
+- Pin the base to the `node:24.24.0-alpine` multi-arch index
+  `sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f`
+  (`NODE_VERSION=24.24.0`, Alpine 3.25, built 2026-12-16) for the December 9,
+  2026 Node.js security release (CVE-2026-143941, CVE-2026-143942,
+  CVE-2026-143943, CVE-2026-143948, and bundled HTTP/2, TLS, and dependency
+  fixes).
+
 ## [v1.1.1] — 2026-10-22
 
 ### Security

@@ -1,5 +1,5 @@
-# Node 24.22.1 index, re-resolved 2026-10-22. Config env NODE_VERSION=24.22.1.
-ARG NODE_IMAGE=node:24.22.1-alpine@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53
+# Node 24.24.0 index, resolved 2026-12-17. Config env NODE_VERSION=24.24.0.
+ARG NODE_IMAGE=node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
 # Go 1.27.3 (2026-10-19) includes the crypto/x509 security fix. Multi-arch index.
 ARG GO_IMAGE=golang:1.27.3-alpine@sha256:d530cf60723abf1ffae0cd16bb546b379ec0550d2f3815e5b16ed69dbc00fba4
 
