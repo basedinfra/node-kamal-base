@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 for the major tag (`:v1`, `:v2`). Immutable date-stamped tags (`:v1.YYYYMMDD`)
 are produced by the weekly rebuild.
 
+## [v2.0.0] — 2026-12-17
+
+### Removed
+
+- **Breaking:** Removed the Ruby runtime, `gem`, and `kamal` CLI gem from the
+  image. BaseInfra's TypeScript deploy engine no longer invokes the Kamal Ruby
+  CLI, and removing Ruby + Kamal shrinks the image and eliminates an unused
+  runtime surface. Existing `:v1` tags remain published for legacy consumers.
+
+### Changed
+
+- Weekly rebuild workflow now refreshes `:v2` / `:v2.YYYYMMDD` instead of `:v1`.
+- Added a negative assertion in `test/smoke.sh` verifying `ruby`, `gem`, and
+  `kamal` are absent.
+
 ## [v1.1.2] — 2026-12-17
 
 ### Security
